@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- AI Assistant Menu -->
+        <menuitem id="menu_ai_assistant_root"
+                  name="AI Assistant"
+                  sequence="100"
+                  web_icon="ai_assistant,static/description/icon.png"/>
+        
+        <!-- Dashboard Menu Item -->
+        <menuitem id="menu_ai_assistant_dashboard"
+                  name="Dashboard"
+                  parent="menu_ai_assistant_root"
+                  sequence="10"/>
+        
+        <!-- Journal Menu Item -->
+        <menuitem id="menu_ai_assistant_journal"
+                  name="Journal"
+                  parent="menu_ai_assistant_root"
+                  action="action_ai_journal"
+                  sequence="20"/>
+        
+        <!-- Configuration Menu -->
+        <menuitem id="menu_ai_assistant_configuration"
+                  name="Configuration"
+                  parent="menu_ai_assistant_root"
+                  sequence="100"
+                  groups="group_ai_assistant_manager"/>
+        
+        <!-- AI Settings Menu Item -->
+        <menuitem id="menu_ai_assistant_settings"
+                  name="AI Settings"
+                  parent="menu_ai_assistant_configuration"
+                  action="action_ai_config_settings"
+                  sequence="10"/>
+        
+        <!-- Skills Menu Item -->
+        <menuitem id="menu_ai_assistant_skills"
+                  name="Skills"
+                  parent="menu_ai_assistant_configuration"
+                  action="action_ai_skill"
+                  sequence="20"/>
+        
+        <!-- Cron Jobs Menu Item -->
+        <menuitem id="menu_ai_assistant_cron"
+                  name="Cron Jobs"
+                  parent="menu_ai_assistant_configuration"
+                  action="action_ai_cron_config"
+                  sequence="30"/>
+    </data>
+</odoo>

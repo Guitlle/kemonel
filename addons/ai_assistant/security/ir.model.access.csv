@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ai_config_settings_user,ai.config.settings.user,model_ai_config_settings,base.group_user,1,0,0,0
+access_ai_config_settings_manager,ai.config.settings.manager,model_ai_config_settings,base.group_system,1,1,1,1
+access_ai_skill_user,ai.skill.user,model_ai_skill,base.group_user,1,0,0,0
+access_ai_skill_manager,ai.skill.manager,model_ai_skill,base.group_system,1,1,1,1
+access_ai_cron_config_user,ai.cron.config.user,model_ai_cron_config,base.group_user,1,0,0,0
+access_ai_cron_config_manager,ai.cron.config.manager,model_ai_cron_config,base.group_system,1,1,1,1
+access_ai_journal_user,ai.journal.user,model_ai_journal,base.group_user,1,0,0,0
+access_ai_journal_manager,ai.journal.manager,model_ai_journal,base.group_system,1,1,1,1
+access_ai_agent_system,ai.agent.system,model_ai_agent,base.group_system,1,1,1,1

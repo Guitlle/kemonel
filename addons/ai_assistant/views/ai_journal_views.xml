@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- AI Journal Form View -->
+        <record id="view_ai_journal_form" model="ir.ui.view">
+            <field name="name">ai.journal.form</field>
+            <field name="model">ai.journal</field>
+            <field name="arch" type="xml">
+                <form string="AI Journal Entry">
+                    <header>
+                        <field name="status" widget="statusbar" statusbar_visible="running,completed,partial,failed,error"/>
+                        <button name="mark_important" string="Mark Important" type="object" attrs="{'invisible': [('is_important', '=', True)]}"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="cron_code"/>
+                                <field name="execution_date"/>
+                                <field name="execution_duration" widget="float_time"/>
+                            </group>
+                            <group>
+                                <field name="is_important"/>
+                                <field name="context_tags"/>
+                                <field name="tokens_used"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Summary" name="summary">
+                                <group>
+                                    <field name="summary" nolabel="1"/>
+                                </group>
+                                <group string="Decisions">
+                                    <field name="decisions" nolabel="1"/>
+                                </group>
+                                <group string="Actions Taken">
+                                    <field name="actions_taken" nolabel="1"/>
+                                </group>
+                                <group string="Next Steps">
+                                    <field name="next_steps" nolabel="1"/>
+                                </group>
+                            </page>
+                            
+                            <page string="AI Details" name="ai_details">
+                                <group string="Skills Used">
+                                    <field name="skills_used" widget="many2many_tags" nolabel="1"/>
+                                </group>
+                                <group string="Prompt Used">
+                                    <field name="prompt_used" nolabel="1" readonly="1"/>
+                                </group>
+                                <group string="AI Response">
+                                    <field name="response_received" nolabel="1" readonly="1"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Full Log" name="log">
+                                <field name="full_log" nolabel="1" readonly="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        
+        <!-- AI Journal Tree View -->
+        <record id="view_ai_journal_tree" model="ir.ui.view">
+            <field name="name">ai.journal.tree</field>
+            <field name="model">ai.journal</field>
+            <field name="arch" type="xml">
+                <tree string="AI Journal Entries" decoration-success="status == 'completed'" decoration-warning="status == 'partial'" decoration-danger="status in ('failed', 'error')" decoration-muted="status == 'running'">
+                    <field name="execution_date"/>
+                    <field name="name"/>
+                    <field name="cron_code"/>
+                    <field name="status"/>
+                    <field name="is_important"/>
+                    <field name="execution_duration" widget="float_time"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- AI Journal Search View -->
+        <record id="view_ai_journal_search" model="ir.ui.view">
+            <field name="name">ai.journal.search</field>
+            <field name="model">ai.journal</field>
+            <field name="arch" type="xml">
+                <search string="Search AI Journal">
+                    <field name="name"/>
+                    <field name="cron_code"/>
+                    <field name="context_tags"/>
+                    <filter string="Running" name="running" domain="[('status', '=', 'running')]"/>
+                    <filter string="Completed" name="completed" domain="[('status', '=', 'completed')]"/>
+                    <filter string="Failed" name="failed" domain="[('status', 'in', ['failed', 'error'])]"/>
+                    <filter string="Important" name="important" domain="[('is_important', '=', True)]"/>
+                    <filter string="Today" name="today" domain="[('execution_date', '>=', datetime.datetime.now().strftime('%Y-%m-%d'))]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Cron Job" name="cron" context="{'group_by': 'cron_code'}"/>
+                        <filter string="Status" name="status" context="{'group_by': 'status'}"/>
+                        <filter string="Date" name="date" context="{'group_by': 'execution_date:day'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- AI Journal Action -->
+        <record id="action_ai_journal" model="ir.actions.act_window">
+            <field name="name">AI Journal</field>
+            <field name="res_model">ai.journal</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_ai_journal_search"/>
+            <field name="context">{'search_default_today': 1}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    No journal entries yet. They will be created automatically when AI cron jobs run.
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

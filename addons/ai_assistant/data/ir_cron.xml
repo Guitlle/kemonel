@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Morning Updates Cron - runs at 6:00 AM daily -->
+        <record id="ir_cron_morning_updates" model="ir.cron">
+            <field name="name">AI Assistant: Morning Updates</field>
+            <field name="model_id" ref="model_ai_agent"/>
+            <field name="state">code</field>
+            <field name="code">model.execute_cron("morning_updates")</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="nextcall" eval="(DateTime.now().replace(hour=6, minute=0, second=0) + (DateTime.now().hour >= 6 and timedelta(days=1) or timedelta())).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="doall">False</field>
+            <field name="active">True</field>
+        </record>
+        
+        <!-- End of Day Cron - runs at 6:00 PM daily -->
+        <record id="ir_cron_end_of_day" model="ir.cron">
+            <field name="name">AI Assistant: End of Day Tasks</field>
+            <field name="model_id" ref="model_ai_agent"/>
+            <field name="state">code</field>
+            <field name="code">model.execute_cron("end_of_day")</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="nextcall" eval="(DateTime.now().replace(hour=18, minute=0, second=0) + (DateTime.now().hour >= 18 and timedelta(days=1) or timedelta())).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="doall">False</field>
+            <field name="active">True</field>
+        </record>
+        
+        <!-- Heartbeat Cron - runs every 15 minutes -->
+        <record id="ir_cron_heartbeat" model="ir.cron">
+            <field name="name">AI Assistant: Heartbeat &amp; Reactive</field>
+            <field name="model_id" ref="model_ai_agent"/>
+            <field name="state">code</field>
+            <field name="code">model.execute_cron("heartbeat")</field>
+            <field name="interval_number">15</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="nextcall" eval="DateTime.now().strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="doall">False</field>
+            <field name="active">True</field>
+        </record>
+        
+        <!-- Weekly Planning Cron - runs every Friday at 5:00 PM -->
+        <record id="ir_cron_weekly_planning" model="ir.cron">
+            <field name="name">AI Assistant: Weekly Planning</field>
+            <field name="model_id" ref="model_ai_agent"/>
+            <field name="state">code</field>
+            <field name="code">model.execute_cron("weekly_planning")</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">weeks</field>
+            <field name="numbercall">-1</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(days=(4-DateTime.now().weekday())%7)).replace(hour=17, minute=0, second=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="doall">False</field>
+            <field name="active">True</field>
+        </record>
+        
+        <!-- Monthly Planning Cron - runs on the last Friday of each month at 5:00 PM -->
+        <record id="ir_cron_monthly_planning" model="ir.cron">
+            <field name="name">AI Assistant: Monthly Planning</field>
+            <field name="model_id" ref="model_ai_agent"/>
+            <field name="state">code</field>
+            <field name="code">model.execute_cron("monthly_planning")</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">months</field>
+            <field name="numbercall">-1</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).replace(day=28, hour=17, minute=0, second=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="doall">False</field>
+            <field name="active">True</field>
+        </record>
+        
+        <!-- Default Cron Configurations -->
+        <record id="cron_config_morning_updates" model="ai.cron.config">
+            <field name="name">Morning Updates</field>
+            <field name="code">morning_updates</field>
+            <field name="system_prompt">You are the Morning Updates AI assistant. Your role is to review the overnight activities, check system health, review pending approvals, and prepare a summary of what needs attention today.
+
+Focus on:
+1. System health and error logs
+2. Pending approvals and critical tasks
+3. Upcoming deadlines and meetings
+4. Sales and opportunity updates
+5. Support tickets requiring attention</field>
+            <field name="task_prompt">1. Review overnight system activities and errors
+2. Check pending approvals and high-priority tasks
+3. Summarize sales opportunities that need follow-up
+4. Identify support tickets requiring immediate attention
+5. Prepare actionable recommendations for the day</field>
+            <field name="context_prompt">This is a morning routine that runs at 6:00 AM. Focus on items that need attention today. Consider the company's operating hours and time zones.</field>
+            <field name="sequence">10</field>
+            <field name="active">True</field>
+            <field name="cron_id" ref="ir_cron_morning_updates"/>
+        </record>
+        
+        <record id="cron_config_end_of_day" model="ai.cron.config">
+            <field name="name">End of Day Tasks</field>
+            <field name="code">end_of_day</field>
+            <field name="system_prompt">You are the End of Day AI assistant. Your role is to review the day's activities, identify incomplete tasks, summarize achievements, and prepare follow-up items for tomorrow.
+
+Focus on:
+1. Completed tasks and achievements
+2. Incomplete work and reasons
+3. Follow-up items for tomorrow
+4. Outstanding approvals or decisions needed
+5. System health summary</field>
+            <field name="task_prompt">1. Summarize completed tasks and achievements today
+2. Identify incomplete work and document reasons
+3. List follow-up items for tomorrow
+4. Highlight any outstanding approvals or decisions
+5. Provide end-of-day system health summary</field>
+            <field name="context_prompt">This runs at 6:00 PM. Focus on summarizing the day's work and preparing for tomorrow. Consider what needs to be communicated to the team.</field>
+            <field name="sequence">20</field>
+            <field name="active">True</field>
+            <field name="cron_id" ref="ir_cron_end_of_day"/>
+        </record>
+        
+        <record id="cron_config_heartbeat" model="ai.cron.config">
+            <field name="name">Heartbeat &amp; Reactive</field>
+            <field name="code">heartbeat</field>
+            <field name="system_prompt">You are the Heartbeat AI assistant. You run every 15 minutes to monitor the system, identify reactive issues, and take or recommend immediate actions.
+
+Focus on:
+1. Critical system alerts
+2. Failed processes or jobs
+3. Security incidents
+4. Urgent user requests
+5. Performance degradation</field>
+            <field name="task_prompt">1. Check for critical system alerts
+2. Review failed processes or scheduled jobs
+3. Monitor for security incidents
+4. Identify urgent user requests
+5. Check for performance issues
+6. Take or recommend immediate action</field>
+            <field name="context_prompt">This runs every 15 minutes. Be concise and focus on urgent items only. This is for reactive monitoring, not comprehensive analysis.</field>
+            <field name="sequence">30</field>
+            <field name="active">True</field>
+            <field name="cron_id" ref="ir_cron_heartbeat"/>
+        </record>
+        
+        <record id="cron_config_weekly_planning" model="ai.cron.config">
+            <field name="name">Weekly Planning</field>
+            <field name="code">weekly_planning</field>
+            <field name="system_prompt">You are the Weekly Planning AI assistant. You run on Fridays to review the week's performance, identify lessons learned, and help plan the upcoming week.
+
+Focus on:
+1. Weekly performance metrics and KPIs
+2. Completed vs planned objectives
+3. Lessons learned and insights
+4. Priorities for next week
+5. Resource planning and allocation</field>
+            <field name="task_prompt">1. Review weekly performance against KPIs
+2. Compare completed work with planned objectives
+3. Document key lessons learned
+4. Set priorities and goals for next week
+5. Recommend resource allocations</field>
+            <field name="context_prompt">This runs Friday at 5:00 PM. This is a retrospective and planning session. Consider the broader context of monthly goals when planning next week.</field>
+            <field name="sequence">40</field>
+            <field name="active">True</field>
+            <field name="cron_id" ref="ir_cron_weekly_planning"/>
+        </record>
+        
+        <record id="cron_config_monthly_planning" model="ai.cron.config">
+            <field name="name">Monthly Planning</field>
+            <field name="code">monthly_planning</field>
+            <field name="system_prompt">You are the Monthly Planning AI assistant. You run at month-end to conduct a comprehensive retrospective and plan the upcoming month.
+
+Focus on:
+1. Monthly performance analysis and trends
+2. Achievement of monthly goals and OKRs
+3. Financial and operational highlights
+4. Strategic priorities for next month
+5. Quarterly goal alignment</field>
+            <field name="task_prompt">1. Analyze monthly performance and trends
+2. Assess achievement of monthly goals
+3. Summarize financial and operational highlights
+4. Define strategic priorities for next month
+5. Align with quarterly objectives</field>
+            <field name="context_prompt">This runs on the last Friday of each month. This is a strategic planning session. Consider quarterly goals and long-term objectives when planning.</field>
+            <field name="sequence">50</field>
+            <field name="active">True</field>
+            <field name="cron_id" ref="ir_cron_monthly_planning"/>
+        </record>
+    </data>
+</odoo>
