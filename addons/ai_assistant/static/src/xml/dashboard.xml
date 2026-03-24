@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ai_assistant.Dashboard" owl="1">
+        <div class="o_action_manager o_ai_dashboard bg-light h-100 overflow-auto">
+            <div class="container-fluid py-4">
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                    <h2 class="text-primary"><i class="fa fa-robot me-2"/>AI Assistant Overview</h2>
+                    <button class="btn btn-secondary shadow-sm" t-on-click="loadData">
+                        <i class="fa fa-refresh me-1"/> Refresh
+                    </button>
+                </div>
+
+                <div t-if="state.loading" class="text-center py-5">
+                    <i class="fa fa-spinner fa-spin fa-3x text-primary"/>
+                </div>
+
+                <div t-else="">
+                    <!-- KPIs -->
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <div class="card shadow-sm border-0 h-100 p-3">
+                                <div class="card-body text-center">
+                                    <h5 class="text-muted text-uppercase mb-2"><i class="fa fa-bolt me-2"/>Active Skills</h5>
+                                    <h1 class="display-4 text-primary font-weight-bold mb-0"><t t-esc="state.data.kpis.active_skills"/></h1>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card shadow-sm border-0 h-100 p-3">
+                                <div class="card-body text-center">
+                                    <h5 class="text-muted text-uppercase mb-2"><i class="fa fa-clock-o me-2"/>Executions Today</h5>
+                                    <h1 class="display-4 text-info font-weight-bold mb-0"><t t-esc="state.data.kpis.executions_today"/></h1>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card shadow-sm border-0 h-100 p-3">
+                                <div class="card-body text-center">
+                                    <h5 class="text-muted text-uppercase mb-2"><i class="fa fa-check-circle me-2"/>Success Rate</h5>
+                                    <h1 class="display-4 text-success font-weight-bold mb-0"><t t-esc="state.data.kpis.success_rate"/>%</h1>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Content Row -->
+                    <div class="row">
+                        <!-- Cron Jobs -->
+                        <div class="col-md-5 mb-4">
+                            <div class="card shadow-sm border-0 h-100">
+                                <div class="card-header bg-white border-bottom pt-4 pb-3">
+                                    <h5 class="card-title fw-bold m-0"><i class="fa fa-cogs me-2"/>Scheduled Routines</h5>
+                                </div>
+                                <div class="card-body p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle mb-0">
+                                            <thead class="bg-light">
+                                                <tr>
+                                                    <th class="ps-3 border-0">Routine</th>
+                                                    <th class="border-0">Status</th>
+                                                    <th class="border-0">Last Run</th>
+                                                    <th class="border-0 text-center">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr t-foreach="state.data.crons" t-as="cron" t-key="cron.id">
+                                                    <td class="ps-3 border-bottom-0"><strong><t t-esc="cron.name"/></strong></td>
+                                                    <td class="border-bottom-0">
+                                                        <span t-attf-class="badge rounded-pill {{cron.last_status === 'success' ? 'bg-success' : (cron.last_status === 'error' || cron.last_status === 'failed' ? 'bg-danger' : 'bg-secondary')}}">
+                                                            <t t-esc="cron.last_status"/>
+                                                        </span>
+                                                    </td>
+                                                    <td class="text-muted small border-bottom-0">
+                                                        <t t-esc="cron.last_execution"/>
+                                                    </td>
+                                                    <td class="text-center border-bottom-0">
+                                                        <button class="btn btn-sm btn-outline-primary rounded-pill border-0" t-att-disabled="state.executing === cron.id" t-on-click="() => this.executeCron(cron.id)">
+                                                            <i t-attf-class="fa {{state.executing === cron.id ? 'fa-spinner fa-spin' : 'fa-play'}}"/> Run
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Journals -->
+                        <div class="col-md-7 mb-4">
+                            <div class="card shadow-sm border-0 h-100">
+                                <div class="card-header bg-white border-bottom pt-4 pb-3 d-flex justify-content-between align-items-center">
+                                    <h5 class="card-title fw-bold m-0"><i class="fa fa-book me-2"/>Recent Intelligence</h5>
+                                    <a href="#" t-on-click.prevent="openJournals" class="text-decoration-none small text-uppercase fw-bold">View All <i class="fa fa-arrow-right"/></a>
+                                </div>
+                                <div class="card-body p-0">
+                                    <div class="list-group list-group-flush rounded-bottom">
+                                        <t t-foreach="state.data.journals" t-as="journal" t-key="journal.id">
+                                            <a href="#" t-on-click.prevent="() => this.openJournalRecord(journal.id)" class="list-group-item list-group-item-action p-3 border-light">
+                                                <div class="d-flex w-100 justify-content-between align-items-center mb-2">
+                                                    <h6 class="mb-0 fw-bold"><t t-esc="journal.cron_code"/></h6>
+                                                    <small class="text-muted"><t t-esc="journal.create_date"/></small>
+                                                </div>
+                                                <div class="d-flex align-items-center">
+                                                    <p class="mb-0 text-truncate text-muted small me-3" style="flex: 1;">
+                                                        <t t-esc="journal.summary"/>
+                                                    </p>
+                                                    <span t-attf-class="badge {{journal.status === 'completed' ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'}}">
+                                                        <t t-esc="journal.status"/>
+                                                    </span>
+                                                </div>
+                                            </a>
+                                        </t>
+                                        <t t-if="state.data.journals.length === 0">
+                                            <div class="text-center py-5 text-muted">
+                                                <i class="fa fa-inbox fa-3x mb-3 text-light"/>
+                                                <p>No journal entries yet.</p>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

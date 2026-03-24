@@ -5,15 +5,6 @@ from odoo.http import request
 
 
 class AIAssistantController(http.Controller):
-    @http.route("/ai_assistant/chat", type="json", auth="user")
-    def chat(self, message, **kwargs):
-        """Handle chat messages from the UI."""
-        # TODO: Implement chat functionality
-        return {
-            "success": True,
-            "response": "Chat functionality coming soon!",
-        }
-
     @http.route("/ai_assistant/status", type="json", auth="user")
     def status(self, **kwargs):
         """Get AI assistant status."""

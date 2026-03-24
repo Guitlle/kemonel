@@ -9,9 +9,7 @@
             <field name="code">model.execute_cron("morning_updates")</field>
             <field name="interval_number">1</field>
             <field name="interval_type">days</field>
-            <field name="numbercall">-1</field>
             <field name="nextcall" eval="(DateTime.now().replace(hour=6, minute=0, second=0) + (DateTime.now().hour >= 6 and timedelta(days=1) or timedelta())).strftime('%Y-%m-%d %H:%M:%S')"/>
-            <field name="doall">False</field>
             <field name="active">True</field>
         </record>
         
@@ -23,9 +21,7 @@
             <field name="code">model.execute_cron("end_of_day")</field>
             <field name="interval_number">1</field>
             <field name="interval_type">days</field>
-            <field name="numbercall">-1</field>
             <field name="nextcall" eval="(DateTime.now().replace(hour=18, minute=0, second=0) + (DateTime.now().hour >= 18 and timedelta(days=1) or timedelta())).strftime('%Y-%m-%d %H:%M:%S')"/>
-            <field name="doall">False</field>
             <field name="active">True</field>
         </record>
         
@@ -37,9 +33,7 @@
             <field name="code">model.execute_cron("heartbeat")</field>
             <field name="interval_number">15</field>
             <field name="interval_type">minutes</field>
-            <field name="numbercall">-1</field>
             <field name="nextcall" eval="DateTime.now().strftime('%Y-%m-%d %H:%M:%S')"/>
-            <field name="doall">False</field>
             <field name="active">True</field>
         </record>
         
@@ -51,9 +45,7 @@
             <field name="code">model.execute_cron("weekly_planning")</field>
             <field name="interval_number">1</field>
             <field name="interval_type">weeks</field>
-            <field name="numbercall">-1</field>
             <field name="nextcall" eval="(DateTime.now() + timedelta(days=(4-DateTime.now().weekday())%7)).replace(hour=17, minute=0, second=0).strftime('%Y-%m-%d %H:%M:%S')"/>
-            <field name="doall">False</field>
             <field name="active">True</field>
         </record>
         
@@ -65,9 +57,7 @@
             <field name="code">model.execute_cron("monthly_planning")</field>
             <field name="interval_number">1</field>
             <field name="interval_type">months</field>
-            <field name="numbercall">-1</field>
             <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).replace(day=28, hour=17, minute=0, second=0).strftime('%Y-%m-%d %H:%M:%S')"/>
-            <field name="doall">False</field>
             <field name="active">True</field>
         </record>
         

@@ -1,0 +1,4 @@
+__pycache__
+docker/postgresql
+docker/odoo-web-data
+docker/etc/addons

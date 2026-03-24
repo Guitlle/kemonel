@@ -152,8 +152,6 @@ class AICronConfig(models.Model):
                 "code": f'model.execute_cron("{self.code}")',
                 "interval_number": cron_data.get("interval_number", 1),
                 "interval_type": cron_data.get("interval_type", "days"),
-                "numbercall": -1,
-                "doall": False,
                 "active": self.active,
             }
             cron = self.env["ir.cron"].create(cron_vals)
@@ -182,3 +180,35 @@ class AICronConfig(models.Model):
             parts.append(f"\nTASKS:\n{self.task_prompt}")
 
         return "\n\n".join(parts)
+
+    def action_execute_now(self):
+        """Manually execute this cron job immediately."""
+        self.ensure_one()
+
+        # Execute the AI agent
+        agent = self.env["ai.agent"]
+        success = agent.execute_cron(self.code)
+
+        # Show notification
+        if success:
+            return {
+                "type": "ir.actions.client",
+                "tag": "display_notification",
+                "params": {
+                    "title": "✅ Execution Started",
+                    "message": f"Cron job '{self.name}' is now executing. Check the journal for results.",
+                    "type": "info",
+                    "sticky": False,
+                },
+            }
+        else:
+            return {
+                "type": "ir.actions.client",
+                "tag": "display_notification",
+                "params": {
+                    "title": "❌ Execution Failed",
+                    "message": f"Failed to execute cron job '{self.name}'. Check logs for details.",
+                    "type": "danger",
+                    "sticky": True,
+                },
+            }

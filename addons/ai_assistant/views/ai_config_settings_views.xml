@@ -62,17 +62,17 @@
             </field>
         </record>
         
-        <!-- AI Configuration Settings Tree View -->
+        <!-- AI Configuration Settings List View -->
         <record id="view_ai_config_settings_tree" model="ir.ui.view">
             <field name="name">ai.config.settings.tree</field>
             <field name="model">ai.config.settings</field>
             <field name="arch" type="xml">
-                <tree string="AI Configurations">
+                <list string="AI Configurations">
                     <field name="name"/>
                     <field name="default_model"/>
                     <field name="active"/>
                     <field name="company_id" groups="base.group_multi_company"/>
-                </tree>
+                </list>
             </field>
         </record>
         
@@ -94,7 +94,7 @@
         <record id="action_ai_config_settings" model="ir.actions.act_window">
             <field name="name">AI Configuration</field>
             <field name="res_model">ai.config.settings</field>
-            <field name="view_mode">tree,form</field>
+            <field name="view_mode">list,form</field>
             <field name="search_view_id" ref="view_ai_config_settings_search"/>
             <field name="help" type="html">
                 <p class="oe_view_nocontent_create">

@@ -71,14 +71,65 @@ class AIConfigSettings(models.Model):
     def test_connection(self):
         """Test the OpenRouter connection."""
         self.ensure_one()
-        # TODO: Implement connection test
-        return {
-            "type": "ir.actions.client",
-            "tag": "display_notification",
-            "params": {
-                "title": "Connection Test",
-                "message": "Connection test not yet implemented.",
-                "type": "info",
-                "sticky": False,
-            },
-        }
+
+        try:
+            import requests
+
+            headers = {
+                "Authorization": f"Bearer {self.openrouter_api_key}",
+                "Content-Type": "application/json",
+            }
+
+            response = requests.post(
+                f"{self.openrouter_host}/api/v1/chat/completions",
+                headers=headers,
+                json={
+                    "model": self.default_model,
+                    "messages": [
+                        {
+                            "role": "user",
+                            "content": "Test connection - respond with 'Connection successful'",
+                        }
+                    ],
+                    "max_tokens": 10,
+                },
+                timeout=self.timeout,
+            )
+            response.raise_for_status()
+            result = response.json()
+
+            return {
+                "type": "ir.actions.client",
+                "tag": "display_notification",
+                "params": {
+                    "title": "✅ Connection Successful",
+                    "message": f"Successfully connected to {result.get('model', 'AI Model')}",
+                    "type": "success",
+                    "sticky": False,
+                },
+            }
+
+        except requests.exceptions.RequestException as e:
+            _logger.error(f"Connection test failed: {str(e)}")
+            return {
+                "type": "ir.actions.client",
+                "tag": "display_notification",
+                "params": {
+                    "title": "❌ Connection Failed",
+                    "message": f"Error: {str(e)}",
+                    "type": "danger",
+                    "sticky": True,
+                },
+            }
+        except Exception as e:
+            _logger.error(f"Unexpected error during connection test: {str(e)}")
+            return {
+                "type": "ir.actions.client",
+                "tag": "display_notification",
+                "params": {
+                    "title": "❌ Error",
+                    "message": f"Unexpected error: {str(e)}",
+                    "type": "danger",
+                    "sticky": True,
+                },
+            }

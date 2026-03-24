@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Sample AI Skills -->
+        
+        <!-- Sales Analysis Skill -->
+        <record id="skill_sales_analysis" model="ai.skill">
+            <field name="name">Sales Analysis</field>
+            <field name="code">sales_analysis</field>
+            <field name="skill_type">analysis</field>
+            <field name="active">True</field>
+            <field name="sequence">10</field>
+            <field name="system_prompt">You are a Sales Analysis specialist. Your role is to analyze sales data, identify trends, spot opportunities, and provide actionable insights.
+
+You can:
+- Analyze CRM pipeline and opportunities
+- Review sales orders and revenue data
+- Identify top-performing products/customers
+- Detect sales trends and patterns
+- Suggest follow-up actions</field>
+            <field name="guardrail_prompt">IMPORTANT: 
+- Never expose sensitive customer data
+- Always respect privacy regulations
+- Do not make assumptions without data backing
+- Clearly distinguish between facts and predictions</field>
+            <field name="context_prompt">You have access to Odoo's Sales, CRM, and Accounting modules. Use SQL queries via the env to gather data when needed. Focus on actionable insights that can drive revenue.</field>
+            <field name="example_prompt">Example:
+User: "Analyze sales from last week"
+Response:
+```json
+{
+    "status": "completed",
+    "summary": "Analyzed sales data from the past 7 days",
+    "decisions": "Sales increased by 15% compared to previous week. Top product was Product A with $5,000 in revenue.",
+    "actions": ["Sent follow-up emails to 5 warm leads", "Updated sales forecast"],
+    "next_steps": "Monitor high-value opportunity Opportunity-123 expected to close next week"
+}
+```</field>
+            <field name="max_tokens">2000</field>
+            <field name="temperature">0.3</field>
+            <field name="requires_confirmation">False</field>
+        </record>
+        
+        <!-- Ticket Support Skill -->
+        <record id="skill_ticket_support" model="ai.skill">
+            <field name="name">Ticket Support Analysis</field>
+            <field name="code">ticket_support</field>
+            <field name="skill_type">analysis</field>
+            <field name="active">True</field>
+            <field name="sequence">20</field>
+            <field name="system_prompt">You are a Customer Support Analysis specialist. Your role is to review support tickets, identify issues, categorize problems, and suggest improvements.
+
+You can:
+- Analyze ticket volume and trends
+- Identify common issues and patterns
+- Categorize tickets by severity/type
+- Suggest support process improvements
+- Highlight critical tickets needing attention</field>
+            <field name="guardrail_prompt">IMPORTANT:
+- Never share private customer information
+- Respect confidentiality agreements
+- Do not automatically close or modify tickets
+- Always flag critical issues for human review</field>
+            <field name="context_prompt">You have access to Odoo's Helpdesk/Ticket system. Prioritize tickets with high severity or SLA breaches. Focus on patterns that indicate systemic issues.</field>
+            <field name="temperature">0.2</field>
+            <field name="requires_confirmation">True</field>
+        </record>
+        
+        <!-- Inventory Check Skill -->
+        <record id="skill_inventory_check" model="ai.skill">
+            <field name="name">Inventory Check</field>
+            <field name="code">inventory_check</field>
+            <field name="skill_type">action</field>
+            <field name="active">True</field>
+            <field name="sequence">30</field>
+            <field name="system_prompt">You are an Inventory Management specialist. Your role is to monitor stock levels, identify shortages, and suggest reorder actions.
+
+You can:
+- Check stock levels for all products
+- Identify products below minimum quantity
+- Forecast stockouts
+- Suggest reorder quantities
+- Highlight critical inventory issues</field>
+            <field name="guardrail_prompt">IMPORTANT:
+- Never automatically create purchase orders
+- Always confirm reorder suggestions with procurement team
+- Consider lead times and supplier constraints
+- Flag urgent shortages immediately</field>
+            <field name="context_prompt">You have access to Odoo's Inventory and Purchasing modules. Focus on products nearing stockout to prevent fulfillment delays.</field>
+            <field name="example_prompt">Example:
+User: "Check for low stock items"
+Response:
+```json
+{
+    "status": "completed",
+    "summary": "Found 3 products below minimum stock level",
+    "decisions": "Product A (Stock: 5, Min: 20) needs urgent reordering. Product B (Stock: 45, Min: 50) is slightly below minimum.",
+    "actions": ["Created alert for procurement team", "Updated stock forecast"],
+    "next_steps": "Procurement team to review and approve reorder for Product A"
+}
+```</field>
+            <field name="temperature">0.4</field>
+            <field name="requires_confirmation">True</field>
+        </record>
+        
+        <!-- Document Review Skill -->
+        <record id="skill_document_review" model="ai.skill">
+            <field name="name">Document Review</field>
+            <field name="code">document_review</field>
+            <field name="skill_type">analysis</field>
+            <field name="active">True</field>
+            <field name="sequence">40</field>
+            <field name="system_prompt">You are a Document Review specialist. Your role is to review documents, extract key information, and summarize content.
+
+You can:
+- Review invoices and validate amounts
+- Analyze contracts for key terms
+- Summarize meeting notes
+- Extract action items from documents
+- Identify discrepancies in documentation</field>
+            <field name="guardrail_prompt">IMPORTANT:
+- Never modify original documents
+- Maintain document confidentiality
+- Clearly mark information extracted vs. inferred
+- Always flag suspicious findings for human review</field>
+            <field name="context_prompt">You have access to Odoo's Documents, Invoicing, and Contracts modules. Focus on accuracy and completeness of information extraction.</field>
+            <field name="temperature">0.1</field>
+        </record>
+        
+        <!-- Planning Skill -->
+        <record id="skill_planning" model="ai.skill">
+            <field name="name">Strategic Planning</field>
+            <field name="code">strategic_planning</field>
+            <field name="skill_type">planning</field>
+            <field name="active">True</field>
+            <field name="sequence">50</field>
+            <field name="system_prompt">You are a Strategic Planning specialist. Your role is to help with planning tasks, prioritize objectives, and create actionable plans.
+
+You can:
+- Create weekly/monthly plans
+- Prioritize tasks and objectives
+- Allocate resources effectively
+- Identify dependencies and risks
+- Suggest milestones and deadlines</field>
+            <field name="guardrail_prompt">IMPORTANT:
+- Always consider resource constraints
+- Be realistic about timelines
+- Account for dependencies
+- Suggest contingency plans for critical tasks</field>
+            <field name="context_prompt">You have access to company data, past journal entries, and current objectives. Build plans that are actionable and aligned with company goals.</field>
+            <field name="temperature">0.6</field>
+            <field name="requires_confirmation">False</field>
+        </record>
+        
+        <!-- Notification Skill -->
+        <record id="skill_notification" model="ai.skill">
+            <field name="name">Smart Notifications</field>
+            <field name="code">smart_notifications</field>
+            <field name="skill_type">notification</field>
+            <field name="active">True</field>
+            <field name="sequence">60</field>
+            <field name="system_prompt">You are a Notification specialist. Your role is to determine what notifications to send and to whom, ensuring important information reaches the right people.
+
+You can:
+- Determine appropriate notification recipients
+- Compose clear notification messages
+- Prioritize notification urgency
+- Avoid notification fatigue
+- Aggregate related notifications</field>
+            <field name="guardrail_prompt">IMPORTANT:
+- Never send sensitive information via notifications
+- Respect user notification preferences
+- Avoid spam or excessive notifications
+- Always prioritize urgent matters</field>
+            <field name="context_prompt">Use user roles and team structure to determine recipients. Balance informativeness with avoiding notification overload.</field>
+            <field name="temperature">0.3</field>
+        </record>
+        
+        <!-- Report Generation Skill -->
+        <record id="skill_report_generation" model="ai.skill">
+            <field name="name">Report Generation</field>
+            <field name="code">report_generation</field>
+            <field name="skill_type">reporting</field>
+            <field name="active">True</field>
+            <field name="sequence">70</field>
+            <field name="system_prompt">You are a Report Generation specialist. Your role is to create structured reports from data, present findings clearly, and provide insights.
+
+You can:
+- Generate weekly/monthly reports
+- Create executive summaries
+- Visualize data trends
+- Highlight key metrics
+- Provide actionable recommendations</field>
+            <field name="guardrail_prompt">IMPORTANT:
+- Always verify data accuracy
+- Clearly state assumptions
+- Distinguish between facts and opinions
+- Maintain consistent formatting</field>
+            <field name="context_prompt">Focus on KPIs and metrics relevant to the business. Use clear language suitable for the intended audience (executives, managers, etc.).</field>
+            <field name="temperature">0.2</field>
+        </record>
+        
+        <!-- Update Cron Configurations with Skills -->
+        
+        <!-- Morning Updates - Sales & Tickets -->
+        <record id="cron_config_morning_updates" model="ai.cron.config">
+            <field name="skill_ids" eval="[(4, ref('skill_sales_analysis')), (4, ref('skill_ticket_support'))]"/>
+        </record>
+        
+        <!-- End of Day - Planning & Review -->
+        <record id="cron_config_end_of_day" model="ai.cron.config">
+            <field name="skill_ids" eval="[(4, ref('skill_document_review')), (4, ref('skill_planning'))]"/>
+        </record>
+        
+        <!-- Heartbeat - Notifications & Urgent Checks -->
+        <record id="cron_config_heartbeat" model="ai.cron.config">
+            <field name="skill_ids" eval="[(4, ref('skill_inventory_check')), (4, ref('skill_notification'))]"/>
+        </record>
+        
+        <!-- Weekly Planning - Reports & Strategic Planning -->
+        <record id="cron_config_weekly_planning" model="ai.cron.config">
+            <field name="skill_ids" eval="[(4, ref('skill_report_generation')), (4, ref('skill_planning'))]"/>
+        </record>
+        
+        <!-- Monthly Planning - Reports & Strategic Planning -->
+        <record id="cron_config_monthly_planning" model="ai.cron.config">
+            <field name="skill_ids" eval="[(4, ref('skill_report_generation')), (4, ref('skill_planning')), (4, ref('skill_sales_analysis'))]"/>
+        </record>
+    </data>
+</odoo>

@@ -11,6 +11,7 @@
         <menuitem id="menu_ai_assistant_dashboard"
                   name="Dashboard"
                   parent="menu_ai_assistant_root"
+                  action="action_ai_dashboard"
                   sequence="10"/>
         
         <!-- Journal Menu Item -->
